@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BM Properties - Entry Form</title>
+
+  <!-- ✅ Favicon -->
+  <link rel="icon" type="image/png" href="logo.jpg" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    form {
+      width: 95%;
+      max-width: 700px;
+      background: rgba(30, 30, 30, 0.95);
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 0 25px rgba(255, 221, 87, 0.4);
+      animation: fadeIn 0.8s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Logo section */
+    .logos {
+  display: flex;
+  flex-direction: column; /* Stack logos vertically */
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* Space between the logos */
+  margin-bottom: 20px;
+}
+
+.logos img {
+  height: 90px; /* Increased slightly for better visibility */
+  width: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.logos img:first-child {
+  margin-bottom: 8px; /* Extra spacing for top logo */
+}
+
+
+    h1 {
+      text-align: center;
+      color: #ffdd57;
+      margin-bottom: 8px;
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #ddd;
+      margin-bottom: 16px;
+    }
+
+    .subtitle a {
+      color: #ffdd57;
+      text-decoration: none;
+    }
+
+    .subtitle a:hover {
+      text-decoration: underline;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    input,
+    select {
+      background: #fff;
+      color: #000;
+    }
+
+    input:focus,
+    select:focus {
+      border: 2px solid #ffdd57;
+      box-shadow: 0 0 10px rgba(255, 221, 87, 0.6);
+      outline: none;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ffdd57, #f5b700);
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #f5b700, #d89e00);
+      transform: scale(1.04);
+    }
+
+    button.loading {
+      background: #444;
+      color: #fff;
+      cursor: wait;
+    }
+
+    button.loading::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border: 3px solid #fff;
+      border-top: 3px solid transparent;
+      border-radius: 50%;
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: spin 0.8s linear infinite;
+    }
+
+    .lang-toggle {
+      display: block;
+      margin: 8px auto 16px;
+      background: #444;
+      color: white;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .clock {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffdd57;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .privacy-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #ccc;
+    }
+
+    #thankYouMessage {
+      text-align: center;
+      font-size: 1.2em;
+      color: #00ff88;
+      font-weight: bold;
+      margin-top: 14px;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      0% {
+        transform: translateY(-50%) rotate(0deg);
+      }
+
+      100% {
+        transform: translateY(-50%) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <form id="customerForm">
+    <!-- ✅ Logos -->
+    <div class="logos">
+      <img src="logo.jpg" alt="Main Logo" />
+      <img src="bm-logo.png" alt="BM Logo" />
+    </div>
+
+
+    <!-- ✅ Clock -->
+    <div class="clock" id="clock"></div>
+
+    <!-- ✅ Language Toggle -->
+    <button type="button" class="lang-toggle" onclick="toggleLanguage()">हिंदी / English</button>
+
+    <!-- ✅ Title -->
+
+
+    <!-- ✅ Subtitle -->
+    <div class="subtitle" id="formSubtitle">
+      🌐 <a href="https://www.bmrealtech.com" target="_blank">www.bmrealtech.com</a> |
+      📥 <a href="mailto:bmrealestateagra@gmail.com">bmrealestateagra@gmail.com</a>
+    </div>
+
+    <!-- ✅ Form Fields -->
+    <input type="text" name="name" id="nameField" placeholder="Your Name" required />
+    <input type="tel" name="phone" id="phoneField" placeholder="Phone" />
+    <input type="email" name="email" id="emailField" placeholder="Email" />
+    <input type="text" name="address" id="addressField" placeholder="Your Address" required />
+    <input type="text" name="remark" id="remarkField" placeholder="Your Remark" required />
+
+    <select name="purpose" id="purposeField" required>
+      <option value="" disabled selected>Reason for Visit</option>
+      <option>Residential</option>
+      <option>Plot</option>
+      <option>Apartment</option>
+      <option>Villa</option>
+      <option>Commercial</option>
+      <option>Office Space</option>
+      <option>Industrial Plot</option>
+      <option>Showroom</option>
+      <option>Manufacturing</option>
+      <option>Other</option>
+    </select>
+
+    <!-- ✅ Submit Button -->
+    <button type="submit" id="submitButton">Submit your details</button>
+
+    <!-- ✅ Thank You Message -->
+    <div id="thankYouMessage">✅ Thank You! Your details have been submitted.</div>
+    <div class="privacy-note" id="privacyNote">We respect your privacy. Your details are safe with us.</div>
+  </form>
+
+  <!-- ✅ Confetti Script -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxk7AGStRUlrIWycmvCrxC2YZa3yVQl0doPwk-1U9mAz803uebRE9rfQpPShsrvCvWYqw/exec";
+    let currentLang = "en";
+    const translations = {
+      en: {
+        name: "Your Name",
+        phone: "Phone",
+        email: "Email",
+        address: "Your Address",
+        remark: "Your Remark",
+        purposeDefault: "Reason for Visit",
+        purposes: ["Residential", "Plot", "Apartment", "Villa", "Commercial", "Office Space", "Industrial Plot", "Showroom", "Manufacturing", "Other"],
+        submit: "Submit your details",
+        thankYou: "✅ Thank You! Your details have been submitted.",
+        privacy: "We respect your privacy. Your details are safe with us.",
+        alert: "Please provide at least a phone number or an email address.",
+      },
+      hi: {
+        name: "आपका नाम",
+        phone: "मोबाइल नंबर",
+        email: "ईमेल",
+        address: "आपका पता",
+        remark: "आपकी टिप्पणी",
+        purposeDefault: "आप किसलिए आए हैं?",
+        purposes: ["रेज़िडेंशियल", "प्लॉट", "अपार्टमेंट", "विला", "कॉमर्शियल", "ऑफिस स्पेस", "इंडस्ट्रियल प्लॉट", "शोरूम", "मैन्युफैक्चरिंग", "अन्य"],
+        submit: "अपनी जानकारी सबमिट करें",
+        thankYou: "✅ धन्यवाद! आपकी जानकारी सफलतापूर्वक सबमिट हो गई है।",
+        privacy: "हम आपकी जानकारी सुरक्षित रखते हैं।",
+        alert: "कृपया कम से कम एक फोन नंबर या ईमेल दें।",
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      const t = translations[currentLang];
+      document.getElementById("formTitle").textContent = t.title;
+      document.getElementById("nameField").placeholder = t.name;
+      document.getElementById("phoneField").placeholder = t.phone;
+      document.getElementById("emailField").placeholder = t.email;
+      document.getElementById("addressField").placeholder = t.address;
+      document.getElementById("remarkField").placeholder = t.remark;
+      const sel = document.getElementById("purposeField");
+      sel.innerHTML = `<option value="" disabled selected>${t.purposeDefault}</option>`;
+      t.purposes.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.textContent = p;
+        sel.appendChild(opt);
+      });
+      document.getElementById("submitButton").textContent = t.submit;
+      document.getElementById("privacyNote").textContent = t.privacy;
+    }
+
+    // ✅ Clock
+    function updateClock() {
+      const el = document.getElementById("clock");
+      const now = new Date();
+      const date = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      let h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      m = m < 10 ? "0" + m : m;
+      s = s < 10 ? "0" + s : s;
+      el.textContent = `${date} ${h}:${m}:${s} ${ampm}`;
+    }
+    setInterval(updateClock, 1000); updateClock();
+
+    // ✅ Form Submit
+    const form = document.getElementById("customerForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phone = form.phone.value.trim();
+      const email = form.email.value.trim();
+      const t = translations[currentLang];
+
+      if (!phone && !email) {
+        alert(t.alert);
+        return;
+      }
+
+      const btn = document.getElementById("submitButton");
+      btn.classList.add("loading");
+      btn.disabled = true;
+
+      fetch(scriptURL, { method: "POST", body: new FormData(form) })
+        .then(() => {
+          btn.classList.remove("loading");
+          btn.disabled = false;
+          form.reset();
+          const msg = document.getElementById("thankYouMessage");
+          msg.textContent = t.thankYou;
+          msg.style.display = "block";
+
+          // ✅ Confetti Animation
+          confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+
+          setTimeout(() => { msg.style.display = "none"; }, 5000);
+        })
+        .catch(() => {
+          btn.classList.remove("loading");
+          btn.disabled = false;
+          alert("Error saving data. Please try again.");
+        });
+    });
+  </script>
+</body>
+
+</html>
